@@ -16,7 +16,7 @@
 
 ## 다운로드
 
-**[2.0 베타 2 받기](../../releases/tag/v2.0.0-beta.2)** → `ChiyoFilm-2.0.0.pkg` (베타 2, 약 225MB — 학습 모델 포함)
+**[2.0 베타 3 받기](../../releases/tag/v2.0.0-beta.3)** → `ChiyoFilm-2.0.0.pkg` (베타 3, 약 225MB — 학습 모델 포함)
 
 - macOS 13 이상, Apple Silicon (M1 이상)
 - Lightroom Classic, Photoshop 2025 이상은 선택 (없어도 라이브러리·편집기로 단독 사용)

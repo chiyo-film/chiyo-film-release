@@ -16,7 +16,7 @@ A film-emulation editor for Mac. Film looks built from real datasheet curves, pl
 
 ## Download
 
-**[Get 2.0 beta 2](../../releases/tag/v2.0.0-beta.2)** → `ChiyoFilm-2.0.0.pkg` (beta 2, about 225 MB — includes the learned models)
+**[Get 2.0 beta 3](../../releases/tag/v2.0.0-beta.3)** → `ChiyoFilm-2.0.0.pkg` (beta 3, about 225 MB — includes the learned models)
 
 - macOS 13 or later, Apple Silicon (M1 or later)
 - Lightroom Classic and/or Photoshop 2025 or later (optional — the library and editor work on their own)
