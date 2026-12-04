@@ -4,7 +4,7 @@ English · **[한국어](README.md)**
 
 **Free · Cull, develop RAW, add the film look and export in one app · Also inside Lightroom Classic & Photoshop · 154 film looks**
 
-A film-emulation editor for Mac. Film looks built from real datasheet curves, plus photo adjustments, face retouching, frames and cinema looks. 2.0 (beta) adds a new menu-based editor and **virtual film rolls · time travel · restore**. From 1.7 it also works on its own as a **photo library**: open a folder, cull, develop RAW, finish like film and export.
+A film-emulation editor for Mac. Film looks built from real datasheet curves, plus photo adjustments, face retouching, frames and cinema looks. 2.0 adds a new menu-based editor and **virtual film rolls · time travel · restore**. From 1.7 it also works on its own as a **photo library**: open a folder, cull, develop RAW, finish like film and export.
 
 ![Before/after: N102 Warm snapshot · S102 Classic slide · C601 Cool night · N101 Natural portrait · N104 Soft portrait · M301 Classic B&W](img/00-before-after.jpg)
 
@@ -16,11 +16,11 @@ A film-emulation editor for Mac. Film looks built from real datasheet curves, pl
 
 ## Download
 
-**[Get 2.0 beta 3](../../releases/tag/v2.0.0-beta.3)** → `ChiyoFilm-2.0.0.pkg` (beta 3, about 225 MB — includes the learned models)
+**[Get 2.0](../../releases/tag/v2.0.0)** → `ChiyoFilm-2.0.0.pkg` (about 225 MB — includes the learned models)
 
 - macOS 13 or later, Apple Silicon (M1 or later)
 - Lightroom Classic and/or Photoshop 2025 or later (optional — the library and editor work on their own)
-- RAW: cameras macOS supports, plus Sony A7 V · A7R VI Compressed RAW 2 (developed with the bundled LibRaw; no Adobe DNG Converter needed)
+- RAW: cameras macOS supports, plus Sony A7 V · A7R VI Compressed RAW 2, Phase One IIQ and other files macOS can't open properly (developed with the bundled LibRaw; no Adobe DNG Converter needed). Checked on Canon · Nikon · Sony · Fujifilm · Panasonic · OM System · Leica · Pentax · Ricoh · Phase One · phone DNG
 - Manual: **[ChiyoFilm-Manual-EN.pdf](ChiyoFilm-Manual-EN.pdf)**
 - Licence: **[LICENSE.en](LICENSE.en)** (English translation; the Korean [LICENSE](LICENSE) governs) — free test version for personal, non-commercial use; no redistribution; your output photos are yours to use freely.
 
@@ -77,13 +77,16 @@ After installing, **Plugins › Chiyo Film › Open Chiyo Film Editor** is in th
 
 > **Tip:** open RAW files in the library and start with **RAW Development** (exposure, white balance, highlight recovery). If you use Lightroom, developing there first and sending the photo to Chiyo Film still works as before.
 
-## New in 2.0 (beta)
+## New in 2.0
 
 - **New editor layout:** a menu rail at the right edge (Adjust · Film · Look · Effects · Masks · Frame, plus History · Advanced; ⌘1–⌘6). Every menu has **Simple · Detailed** views and **Reset (↺)**, with **Find a control (🔍)** anywhere. A histogram with clipping triangles and Auto adjust on Adjust, Film → Development → Print pages, 12 effect cards with in-card strength, captions edited right in the Frame menu and **23 caption fonts**. The left film list moved into the Film menu.
 - **Virtual film rolls:** group photos into 12 · 24 · 36-frame rolls printed with one film and development — frame-to-frame variation, a first-frame light leak, frame numbers, a **contact sheet** view and export, and an optional delayed reveal (in an hour · next day).
 - **Time travel:** Effects › Time ages a print 0–50 years by storage (album · by a window · drawer · original film) and print medium (colour paper turns red and yellow, print film pink, B&W browns and silvers out), with stains and faded edges.
-- **Restore:** Adjust › Restore old photo diagnoses a scan, revives faded colour and removes yellowing, stains, dust, scratches, creases, torn corners and halftone, and sharpens. A **damage brush**, **B&W colourisation** (learned model — the colours are the model's guess) and **2× · 4× upscaling** (off in Photoshop in this beta).
+- **Restore:** Adjust › Restore old photo diagnoses a scan, revives faded colour and removes yellowing, stains, dust, scratches, creases, torn corners and halftone, and sharpens. A **damage brush**, **B&W colourisation** (learned model — the colours are the model's guess) and **2× · 4× upscaling** (off in Photoshop). Large water stains and faint scratches are found too, while lines that belong to the scene, like paving joints, stay.
 - **Camera spectral (RAW):** colour films expose from the camera sensor's spectral sensitivity (52 measured cameras, others estimated from the RAW's colour matrices). Look-match strength levels are now clearly different.
+- **View at print size:** choose a print size (10×15 to 50×70) and a viewing distance and the photo shows at the size that print appears from there — judge grain and sharpness for the print.
+- **Film cast:** colour films keep whites and greys neutral, as a lab scanner does (no red or yellow tint); a slider brings the film's own cast back.
+- **Easier to use:** right-click menus throughout the library and editor, trackpad gestures (pinch · two-finger double tap · swipe to the next photo · pinch the grid), star and flag keys in the editor, ⇧⌘C / ⇧⌘V to copy and paste an edit, a View menu (⌘+ ⌘− ⌘0).
 - Edits and presets saved in 1.x open and render as before. The installer is larger (about 224 MB) because it includes the learned models.
 
 ![Virtual film roll — contact sheet](img/20-roll.jpg)

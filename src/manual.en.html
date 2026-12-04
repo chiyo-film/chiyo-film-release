@@ -36,7 +36,7 @@
   <h1>Chiyo Film 2.0</h1>
   <div class="sub">A Mac editor that gives your photos the color and grain of real film · User Manual</div>
   <img src="../img/01-editor.png" alt="Chiyo Film editor">
-  <div class="meta">Version 2.0.0 (beta 2) · macOS 13 or later (Apple silicon) · Photoshop 2025 or later / Lightroom Classic</div>
+  <div class="meta">Version 2.0.0 · macOS 13 or later (Apple silicon) · Photoshop 2025 or later / Lightroom Classic</div>
 </section>
 
 <h2>Contents</h2>
@@ -76,7 +76,7 @@
     </ul>
   </li>
 </ol>
-<div class="warn">You can install straight over an earlier version. Your presets, favorites and edit history are kept, and edits and presets saved in 1.x open and render as before. 2.0.0 is a <b>beta</b>: please tell us if you see problems in Photoshop or Lightroom.
+<div class="warn">You can install straight over an earlier version. Your presets, favorites and edit history are kept, and edits and presets saved in 1.x open and render as before. If you see a problem, Help › Create Problem Report File and send it.
 To uninstall, run this in Terminal: <code>sudo "/Library/Application Support/Chiyo Film/2.0.0/uninstall.sh"</code></div>
 
 <h3>Lightroom Classic setup (once)</h3>
@@ -176,7 +176,8 @@ To uninstall, run this in Terminal: <code>sudo "/Library/Application Support/Chi
 <ul>
   <li>RAW photos get a RAW row at the top of the Adjust menu and a <b>RAW Development</b> section under <b>Basic</b> in its detailed view (exposure · white balance · highlight recovery · shadows · noise…). macOS's RAW engine develops them, keeping up to about 2 stops above white so Highlights and Whites can bring back blown skies.</li>
   <li>RAW opens at screen size first and the full resolution follows. Hold <kbd>Space</kbd> to see the photo before editing (including RAW Development).</li>
-  <li>Sony A7 V · A7R VI Compressed RAW 2 is converted once in the background to a DNG with the bundled LibRaw (the original stays untouched).</li>
+  <li>Sony A7 V · A7R VI Compressed RAW 2 is converted once in the background to a DNG with the bundled LibRaw (the original stays untouched). Files whose white balance macOS can't read or that it develops black (Phase One IQ250 IIQ, some Panasonic RW2…) go the same way automatically.</li>
+  <li>Cameras checked: Canon · Nikon · Sony · Fujifilm (X-Trans, GFX) · Panasonic · OM System/Olympus · Leica · Pentax · Ricoh · Phase One · phone DNG (Samsung Expert RAW).</li>
   <li>RAW+JPG pairs show as two photos by default; Library Settings can group them as one. Grouped, <b>RAW · JPG</b> at the top of the editor picks which file you edit (each keeps its own edit).</li>
 </ul>
 <h3>Right-click menus</h3>
@@ -247,7 +248,7 @@ To uninstall, run this in Terminal: <code>sudo "/Library/Application Support/Chi
   <li>Format (JPEG · HEIC · TIFF · PSD), size (long edge · short edge · % · original, never enlarging small photos), destination (default: a ‘Chiyo 내보내기’ folder inside the photo's folder).</li>
   <li><b>Details</b>: quality · colour space · output sharpening · include frame / date stamp · metadata · file name template · subfolders · name conflicts.</li>
   <li><b>Estimated size</b>: up to three of the photos are made with the current settings in a temporary folder and measured (‘measuring by making sample files…’ → ‘measured by making sample files’), so grain, crop, frame and upscaling all count; for one photo it is its real size.</li>
-  <li><b>JPEG quality</b> (2.0 beta 2): colour is kept at full resolution (4:4:4), so film grain does not turn into blocky colour when an export is zoomed in. The colour profile and capture info are written. Screen sharpening uses a small radius on the output’s pixels (0.8 px).</li>
+  <li><b>JPEG quality</b> (2.0): colour is kept at full resolution (4:4:4), so film grain does not turn into blocky colour when an export is zoomed in. The colour profile and capture info are written. Screen sharpening uses a small radius on the output’s pixels (0.8 px).</li>
   <li>Exports run in a background queue (pause, cancel) and are saved as <b>separate files</b>; originals stay as they are.</li>
   <li><b>Copy / move originals</b> tab: copies or moves the files as they are (with RAW+JPG pairs, <code>.chiyo</code> and <code>.xmp</code>) for delivery or backup. It takes the chosen photos (when several are chosen), picks, holds, a star rating or color labels — any that match.</li>
 </ol>
@@ -258,11 +259,13 @@ To uninstall, run this in Terminal: <code>sudo "/Library/Application Support/Chi
   <tr><th>Area</th><th>What it holds</th></tr>
   <tr><td>Menu rail (far right)</td><td><b>Adjust · Film · Look · Effects · Masks · Frame</b>, with <b>History · Advanced</b> at the bottom. <kbd>⌘</kbd><kbd>1</kbd>–<kbd>⌘</kbd><kbd>6</kbd> jump straight to a menu. A menu with something changed from its defaults gets an orange dot, and the menu you chose is remembered. Clicking the current menu again hides or shows the panel (<kbd>F</kbd>).</td></tr>
   <tr><td>Menu panel</td><td>Next to the title: <b>Reset (↺)</b>, <b>Find a control (🔍)</b> and <b>Simple · Detailed</b>. Drag the edge to resize it; double-click it for the default width.</td></tr>
-  <tr><td>Photo</td><td>Zoom and pan with the trackpad; double-click for fit ↔ 100%. Floating tools on the left of the photo: <b>Eyedropper</b> (pick white balance · skin reference colour · colour range on the photo), <b>Crop</b> (<kbd>R</kbd>), <b>Before / after</b> (split · side by side · before).</td></tr>
-  <tr><td>Bottom right of the photo</td><td>A small bar: zoom level, <b>Clipping</b> warnings, <b>Light effects</b> (only the light halation or bloom adds, as a heat map), Scopes (Histogram · Waveform · RGB Parade), help.</td></tr>
+  <tr><td>Photo</td><td>Pinch to zoom, two fingers to pan, double-click or a two-finger double tap for fit ↔ 100%, the mouse wheel (or <kbd>⌘</kbd> + scroll) zooms at the pointer. <b>Right-click</b>: fit · 100%, before/after compare, copy · paste settings, original, export. Floating tools on the left of the photo: <b>Eyedropper</b> (pick white balance · skin reference colour · colour range on the photo), <b>Crop</b> (<kbd>R</kbd>), <b>Before / after</b> (split · side by side · before).</td></tr>
+  <tr><td>Bottom right of the photo</td><td>A small bar: zoom level (click it for <b>View at Print Size</b>, below), <b>Clipping</b> warnings, <b>Light effects</b> (only the light halation or bloom adds, as a heat map), Scopes (Histogram · Waveform · RGB Parade), help.</td></tr>
   <tr><td>Top bar</td><td>Center: file name with the film code and description (for a roll frame, “Roll ‘name’ frame 12”). Right: undo · redo, Before / after, Revert, and — when opened from Photoshop or Lightroom — <b>Cancel</b> (<kbd>Esc</kbd>) · <b>Apply</b> (<kbd>Return</kbd>). When opened from the library, the left has a <b>Library · Rolls · Edit</b> switch (back to the library; <kbd>Return</kbd> does the same) and the right has Saved · Revert · an orange <b>Export…</b> (<kbd>⌘</kbd><kbd>E</kbd>). Edits are always saved automatically in the <code>.chiyo</code> file next to the photo and the original photo stays as it is; files are made by exporting.</td></tr>
   <tr><td>Filmstrip at the bottom</td><td>Only when opened from the library. For a roll frame it shows the roll's frames and numbers.</td></tr>
 </table>
+<h3>View at Print Size</h3>
+<p>Zoom menu › <b>View at Print Size</b>: choose a print size (10×15 · 13×18 · A4 · A3 · 50×70 cm) and a viewing distance (30 cm · 50 cm · 1 m · 2 m) and the photo shows at the size that print appears from there. Sit about 50 cm from the screen and grain and sharpness look as they will on the print (worked out from your display's real size). The last choice is remembered; the same menu turns it off.</p>
 <h3>Simple · Detailed</h3>
 <ul>
   <li><b>Simple</b> shows a few of the menu's most used controls; <b>Detailed</b> shows every section of the menu (all the controls of the 1.x Adjust tab). Each menu remembers its own choice. The ‘Detailed · …’ row at the bottom of the simple view also opens the detailed view.</li>
@@ -327,7 +330,7 @@ To uninstall, run this in Terminal: <code>sudo "/Library/Application Support/Chi
 <figure><img src="../img/21-print.jpg" alt="The Print page of the Film menu"><figcaption>Film › Print: print medium cards with Print exposure · contrast · saturation · warmth</figcaption></figure>
 <table>
   <tr><th>Page</th><th>What it holds</th></tr>
-  <tr><td>Film</td><td>Six film cards (the current film, suggestions for this photo, favorites). <b>All films 154 ›</b> opens the full list inside the panel. The Detailed view starts with the current film and <b>Change film</b>. Controls: Film strength, Fade, Warmth, Texture.</td></tr>
+  <tr><td>Film</td><td>Six film cards (the current film, suggestions for this photo, favorites). <b>All films 154 ›</b> opens the full list inside the panel. The Detailed view starts with the current film and <b>Change film</b>. Controls: Film strength, Film cast, Fade, Warmth, Texture. <b>Film cast</b> (default 0): colour films keep whites and greys neutral, as a lab scanner balances each frame. Raise it to bring back the film's own cast (warm highlights, cool shadows…); 1 is the earlier colour (up to 2.0 beta 2). It does not apply to black-and-white, instant and cross films, print media, built-in looks or saved edits.</td></tr>
   <tr><td>Development</td><td>Push / pull, development contrast, saturation, Color boost. Detailed: film exposure, bleach bypass, base fog, development gamma, compression and levels.</td></tr>
   <tr><td>Print</td><td>Print medium cards (what the film is printed on or scanned with), Print exposure · contrast · saturation, Warmth (shadow, midtone and highlight toning of the print together). Detailed: printer points, CMY filters, tint, preflash, shadow and highlight shape.</td></tr>
 </table>
@@ -361,7 +364,7 @@ To uninstall, run this in Terminal: <code>sudo "/Library/Application Support/Chi
   <li><b>B&amp;W filter</b> (Detailed › Film): none · yellow #8 · deep yellow #15 · orange #21 · red #25 · deep red #29 · green #58 · blue #47 · Classic (up to 1.8). Yellow is close to what the eye sees; orange and red darken skies and lighten and smooth skin; green lightens foliage and deepens lips; blue lightens skies and darkens reds. The filter factor is compensated automatically.</li>
   <li><b>Paper grade</b> (Detailed › Print): with a B&amp;W paper (Warm Silver · Baryta), grade −1 to 5: 0–1 soft, 2 normal, 3–5 hard.</li>
 </ul>
-<div class="tip"><b>To soften the film look:</b> lower Film strength or Detailed › Film › Overall amount. <b>If a portrait is too bright:</b> lower Adjust › Highlights, or bring Film › Print › Print exposure down slightly.</div>
+<div class="tip"><b>If whites turn red or yellow:</b> keep Film › Film cast at 0 (a newly picked film starts at 0). <b>To soften the film look:</b> lower Film strength or Detailed › Film › Overall amount. <b>If a portrait is too bright:</b> lower Adjust › Highlights, or bring Film › Print › Print exposure down slightly.</div>
 
 <h2>9. The Look menu (picks · built-in looks · my presets · look matching)</h2>
 <h3>Suggested for this photo</h3>
@@ -438,7 +441,7 @@ To uninstall, run this in Terminal: <code>sudo "/Library/Application Support/Chi
     <ul>
       <li><b>Restore strength</b>: how far to restore.</li>
       <li><b>Remove yellowed base</b> · <b>Reduce stains</b>.</li>
-      <li><b>Remove damage</b>: dust and specks, scratches, creases, torn corners. <b>Show damage found</b> marks what will be fixed in red; <b>Sensitivity</b> sets how much is found.</li>
+      <li><b>Remove damage</b>: dust and specks, scratches (faint ones too), creases, torn corners, large water stains (a yellowed inside with a brown ring). Lines that belong to the scene, like paving joints or wall seams, are left alone. <b>Show damage found</b> marks what will be fixed in red; <b>Sensitivity</b> sets how much is found.</li>
       <li><b>Remove halftone</b>: the dot pattern you get when scanning a printed photo.</li>
       <li><b>Sharpen</b>: crisper soft scans without halos, with a separate amount for faces.</li>
       <li><b>Type</b>: Auto (compares them all) · Colour print · Slide · Cinema film · B&amp;W.</li>
@@ -461,7 +464,7 @@ To uninstall, run this in Terminal: <code>sudo "/Library/Application Support/Chi
 <h3>Upscale (2× · 4×)</h3>
 <ul>
   <li>Enlarges the photo 2× or 4× with a learned model (Real-ESRGAN), cleaning up noise and adding detail. Because it is heavy, it runs <b>only when you apply or export</b>; the panel previews the middle of the photo, upscaled at 1:1.</li>
-  <li><b>Not available for photos opened from Photoshop in this beta</b> (the document size can't change). It works in the library and from Lightroom.</li>
+  <li><b>Not available for photos opened from Photoshop</b> (the document size can't change). It works in the library and from Lightroom.</li>
 </ul>
 <div class="warn">The learned models are included in the installer, so the 2.0 installer is about 224 MB. The models run only on this Mac and never send your photos anywhere.</div>
 
@@ -570,7 +573,7 @@ To uninstall, run this in Terminal: <code>sudo "/Library/Application Support/Chi
 <h2 class="pb">20. Keyboard shortcuts</h2>
 <table>
   <tr><th>Action</th><th>Key</th><th>Action</th><th>Key</th></tr>
-  <tr><td>Apply</td><td><kbd>Return</kbd></td><td>Close (cancels while drawing a mask)</td><td><kbd>Esc</kbd></td></tr>
+  <tr><td>Apply</td><td><kbd>Return</kbd></td><td>Close (first cancels drawing or deselects a mask)</td><td><kbd>Esc</kbd></td></tr>
   <tr><td>Show before (while held)</td><td><kbd>Space</kbd></td><td>Hide the menu panel (the rail stays)</td><td><kbd>F</kbd></td></tr>
   <tr><td>Menus: Adjust · Film · Look · Effects · Masks · Frame</td><td><kbd>⌘</kbd><kbd>1</kbd> … <kbd>⌘</kbd><kbd>6</kbd></td><td>Damage brush: opposite mode · size · finish</td><td><kbd>⌥</kbd> · <kbd>[</kbd> <kbd>]</kbd> · <kbd>Esc</kbd></td></tr>
   <tr><td>Fit ↔ 100%</td><td>Double-click photo</td><td>Previous / next film</td><td><kbd>↑</kbd> <kbd>↓</kbd></td></tr>
@@ -586,6 +589,10 @@ To uninstall, run this in Terminal: <code>sudo "/Library/Application Support/Chi
   <tr><td>Library: Open folder</td><td><kbd>⌘</kbd><kbd>O</kbd></td><td>Library: Export</td><td><kbd>⌘</kbd><kbd>E</kbd></td></tr>
   <tr><td>Library: Grid · Loupe · Compare</td><td><kbd>G</kbd> · <kbd>E</kbd> · <kbd>C</kbd></td><td>Library: Virtual copy</td><td><kbd>⌘</kbd><kbd>'</kbd></td></tr>
   <tr><td>Library: Rating · flags</td><td><kbd>1</kbd>–<kbd>5</kbd> · <kbd>P</kbd> <kbd>H</kbd> <kbd>X</kbd></td><td>Library: Go to (number · file name)</td><td><kbd>⌘</kbd><kbd>J</kbd></td></tr>
+  <tr><td>Library: copy · paste edit</td><td><kbd>⇧</kbd><kbd>⌘</kbd><kbd>C</kbd> · <kbd>⇧</kbd><kbd>⌘</kbd><kbd>V</kbd></td><td>Library: flag from a list</td><td><kbd>⌥</kbd><kbd>⌘</kbd><kbd>V</kbd></td></tr>
+  <tr><td>Library: choose none · reject flag</td><td><kbd>⌘</kbd><kbd>D</kbd> · <kbd>Delete</kbd></td><td>Library: thumbnail size · next photo</td><td>pinch in the grid · two-finger swipe in the loupe</td></tr>
+  <tr><td>Editor: stars · flags · colour labels</td><td><kbd>1</kbd>–<kbd>5</kbd> · <kbd>P</kbd> <kbd>X</kbd> <kbd>U</kbd> · <kbd>6</kbd>–<kbd>9</kbd></td><td>Editor: close the photo (back to the library)</td><td><kbd>⌘</kbd><kbd>W</kbd></td></tr>
+  <tr><td>Zoom in · out · fit · 100%</td><td><kbd>⌘</kbd><kbd>+</kbd> · <kbd>⌘</kbd><kbd>−</kbd> · <kbd>⌘</kbd><kbd>0</kbd> · <kbd>⌥</kbd><kbd>⌘</kbd><kbd>0</kbd></td><td>Full screen · settings</td><td><kbd>⌃</kbd><kbd>⌘</kbd><kbd>F</kbd> · <kbd>⌘</kbd><kbd>,</kbd></td></tr>
 </table>
 
 <h2>21. FAQ · Troubleshooting</h2>
@@ -618,7 +625,7 @@ To uninstall, run this in Terminal: <code>sudo "/Library/Application Support/Chi
 <h3>The film list on the left is gone</h3>
 <p>It moved into the Film menu (<kbd>⌘</kbd><kbd>2</kbd>). Click <b>All films 154 ›</b> under the film cards for the list By type / By family with search and favorites. <kbd>↑</kbd><kbd>↓</kbd> still work.</p>
 <h3>Upscaling is off in Photoshop</h3>
-<p>A photo opened from Photoshop can't change the document size, so upscaling isn't available there in this beta. Open the photo in the library or from Lightroom instead. B&amp;W colourisation and the other restore features work in Photoshop too.</p>
+<p>A photo opened from Photoshop can't change the document size, so upscaling isn't available there. Open the photo in the library or from Lightroom instead. B&amp;W colourisation and the other restore features work in Photoshop too.</p>
 <h3>Terms of use</h3>
 <p>This is a free test version for personal, non-commercial use. You may use the resulting photos freely; redistributing the program is not permitted. The full terms, including the warranty disclaimer and limitation of liability, are shown in the installer, in <code>Chiyo Film.app/Contents/Resources/LICENSE.txt</code>, and in LICENSE on the release page. An English translation is provided as <code>LICENSE.en</code>; it is for convenience only, and the Korean text (LICENSE) governs. Keep your original photos backed up separately while using the software.</p>
 <h3>Reporting a problem</h3>
