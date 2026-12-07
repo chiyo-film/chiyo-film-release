@@ -16,7 +16,9 @@
 
 ## 다운로드
 
-**[2.0 받기](../../releases/tag/v2.0.0)** → `ChiyoFilm-2.0.0.pkg` (약 225MB — 학습 모델 포함)
+**[2.0.1 받기](../../releases/tag/v2.0.1)** → `ChiyoFilm-2.0.1.pkg` (약 225MB — 학습 모델 포함)
+
+2.0.1: 내보내기가 약 7배 빨라지고(6600만 화소 한 장 약 3초), JPEG 용량이 약 25% 줄었어요(화질은 그대로).
 
 - macOS 13 이상, Apple Silicon (M1 이상)
 - Lightroom Classic, Photoshop 2025 이상은 선택 (없어도 라이브러리·편집기로 단독 사용)
@@ -27,7 +29,7 @@
 ## 설치
 
 1. Photoshop과 Lightroom Classic을 종료합니다 (작업 중인 문서는 먼저 저장).
-2. `ChiyoFilm-2.0.0.pkg`를 엽니다. “확인되지 않은 개발자” 경고가 나오면 Finder에서 **우클릭 › 열기**, 또는 **시스템 설정 › 개인정보 보호 및 보안 › 그래도 열기**.
+2. `ChiyoFilm-2.0.1.pkg`를 엽니다. “확인되지 않은 개발자” 경고가 나오면 Finder에서 **우클릭 › 열기**, 또는 **시스템 설정 › 개인정보 보호 및 보안 › 그래도 열기**.
 3. 편집기 앱(`/Applications/Chiyo Film.app`), Photoshop 플러그인, Lightroom 플러그인이 한 번에 설치됩니다. 이전 버전 위에 그대로 설치하면 되고, 프리셋·즐겨찾기·편집 기록은 유지되고, 1.x에서 저장한 편집도 그대로 열립니다.
 
 ### Lightroom Classic 설정 (처음 한 번)
@@ -57,7 +59,7 @@ Lightroom에서 **사진 › 편집 › Chiyo Film**으로 보내려면 Chiyo Fi
 1. Photoshop을 완전히 종료(⌘Q)했다가 다시 켭니다. 설치할 때 Photoshop이 켜져 있었다면 꼭 필요합니다.
 2. **플러그인 › 플러그인 관리…**(Creative Cloud 앱이 열림) › 설치된 플러그인에서 Chiyo Film이 **켜짐**인지 확인합니다.
 3. Chiyo Film 앱의 **도움말 › Photoshop 플러그인 다시 설치…**를 누릅니다. Adobe 플러그인 설치 도구로 다시 설치하고, 그게 안 되면 Creative Cloud에 설치를 맡깁니다(창이 뜨면 ‘설치’). 그다음 Photoshop을 다시 켭니다.
-4. 그래도 안 되면 Finder에서 ⇧⌘G로 `/Library/Application Support/Chiyo Film/2.0.0/`를 열고 `chiyo-film-2.0.0-photoshop.ccx`를 **더블클릭**합니다.
+4. 그래도 안 되면 Finder에서 ⇧⌘G로 `/Library/Application Support/Chiyo Film/2.0.1/`를 열고 `chiyo-film-2.0.1-photoshop.ccx`를 **더블클릭**합니다.
 
 > Photoshop 플러그인은 Creative Cloud 앱을 통해 설치됩니다. Creative Cloud 앱이 없거나 로그아웃되어 있으면 설치되지 않으니 먼저 설치·로그인하세요. 처음 실행할 때 Photoshop이 편집기 실행 권한을 물으면 **‘내 선택 기억’**을 켜고 허용합니다.
 
@@ -155,7 +157,7 @@ Lightroom에서 **사진 › 편집 › Chiyo Film**으로 보내려면 Chiyo Fi
 ## 제거
 
 ```sh
-sudo "/Library/Application Support/Chiyo Film/2.0.0/uninstall.sh"
+sudo "/Library/Application Support/Chiyo Film/2.0.1/uninstall.sh"
 ```
 
 프리셋·즐겨찾기(`~/Library/Application Support/Chiyo Film`)는 남습니다.
